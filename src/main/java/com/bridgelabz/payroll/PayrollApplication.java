@@ -1,5 +1,6 @@
 package com.bridgelabz.payroll;
 
+import com.bridgelabz.payroll.exception.PayrollDBException;
 import com.bridgelabz.payroll.service.PayrollDBService;
 
 public class PayrollApplication {
@@ -7,14 +8,13 @@ public class PayrollApplication {
     public static void main(String[] args) {
 
         try {
-            PayrollDBService service = new PayrollDBService();
+            PayrollDBService service =
+                    PayrollDBService.getInstance();
 
-            service.updateSalary("Terisa", 3500000);
-
-            service.readData()
+            service.getEmployeeByName("Terisa")
                     .forEach(System.out::println);
 
-        } catch (Exception e) {
+        } catch (PayrollDBException e) {
             e.printStackTrace();
         }
     }
